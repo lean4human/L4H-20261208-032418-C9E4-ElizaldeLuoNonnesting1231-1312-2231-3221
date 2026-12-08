@@ -24,6 +24,30 @@
           "value": "这一精确计数把该模式避免类与 A099159 联系起来。有理生成函数给出常系数递推，由初值 1、1、4 确定所有大小的计数。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty word uniquely contributes at n = 0. Direct separate enumeration confirms counts 1, 1, 4, 11, 33, 98 for n = 0 through 5.",
+        "correspondence": {
+          "conclusion": "The counting series times (1 − 3X)(1 − X − X²) equals 1 − 3X + 2X². This is equivalent to the published ordinary generating function since the denominator has constant term one.",
+          "correspondence": "Every coefficient is the cardinality of the same finite avoidance class. Equivalence holds for all natural sizes by reading the rational expression in the formal series ring over ℤ.",
+          "definitions": "List.Perm of the doubled range models the paper’s permutations. Strictly increasing rank images in List.Sublist model classical occurrences of all six normalized patterns.",
+          "hypotheses": "The doubled-multiset permutation excludes 1221 and 2112 and each of exactly 1231, 1312, 2231 and 3221.",
+          "reviewer": "site-review-bcSUe6nE6iAM6A_JYzxQ-QK4B-fbKEji7ERRggJ3WEw",
+          "scope": "This review covers the complete fifth data row of Table 4, including the constant coefficient, and credits later proof separately from the original 2024 conjecture.",
+          "source_statement": "Elizalde and Luo, arXiv:2412.00336v6, Section 4, Table 4, fifth and final data row, A099159, with definitions in Section 1 and the matching 2024 preprint v1 row."
+        },
+        "dependencies": "The target uses Mathlib List.Perm, List.Sublist, Set.ncard and PowerSeries. The proof input is the fixed theorem D5.S3.Combinatorics.Nonnesting.NonnestingFour.result at 16ce4fe3b8422b0542e46736327f4bcae9168545.",
+        "domains": "Sizes are all natural numbers. Words permute exactly two copies of each integer from 1 through n. The formal power series ring has integer coefficients.",
+        "evidence": {
+          "audit_sha256": "c595868ddc31b6f83ee0c3f129f9b4744ca4cc99752d26b92f28c6704b55f854",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a60aad41408e44b5857136df04514a25853b18f8e58fad826ddaf29ebb096ad1"
+        },
+        "nonvacuity": "For every n the doubled increasing word lies in the class. The source identity uniquely specifies a series because its denominator is a formal unit.",
+        "preparer": "site-publication-5bd94792ace07661d4e16f1f702a494171bbb2ca",
+        "reviewer": "site-review-bcSUe6nE6iAM6A_JYzxQ-QK4B-fbKEji7ERRggJ3WEw",
+        "source_sha256": "da7184b371f70c5d0e3f52506f60b0f23ca27e9f1b76c8852e6c74e4fd9d2c97",
+        "target_digest": "0a2b9bd183c1c189f92eb55c477f1394817925093d0dc75aa42eb1003e3d9a2b"
+      },
       "source": {
         "authors": [
           "Sergi Elizalde",
@@ -35,7 +59,7 @@
         "revision": "5bd94792ace07661d4e16f1f702a494171bbb2ca",
         "sha256": "da7184b371f70c5d0e3f52506f60b0f23ca27e9f1b76c8852e6c74e4fd9d2c97"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "0a2b9bd183c1c189f92eb55c477f1394817925093d0dc75aa42eb1003e3d9a2b"
     }
   }
