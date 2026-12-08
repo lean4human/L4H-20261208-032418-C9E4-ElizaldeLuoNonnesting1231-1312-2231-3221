@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-032418-C9E4-ElizaldeLuoNonnesting1231-1312-2231-3221",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $\\Lambda=\\{1231,1312,2231,3221\\}$, and let $c_n(\\Lambda)$ count the size-$n$ nonnesting permutations that avoid every pattern in $\\Lambda$. Prove or disprove the conjectured ordinary generating function.\n\n$$\n\\sum_{n\\ge 0} c_n(\\Lambda)x^n\n=\\frac{1-3x+2x^2}{(1-3x)(1-x-x^2)}.\n$$",
+          "title": "Elizalde–Luo Table 4 conjecture for nonnesting permutations avoiding 1231, 1312, 2231 and 3221",
+          "value": "An exact enumeration for this avoidance class identifies its count with A099159. The rational generating function determines every size from the initial counts 1, 1 and 4 via a recurrence with constant coefficients."
+        },
+        "zh": {
+          "statement": "设 $\\Lambda=\\{1231,1312,2231,3221\\}$，令 $c_n(\\Lambda)$ 为大小为 $n$ 且避免 $\\Lambda$ 中每个模式的非嵌套置换数。证明或否证下列普通生成函数猜想。\n\n$$\n\\sum_{n\\ge 0} c_n(\\Lambda)x^n\n=\\frac{1-3x+2x^2}{(1-3x)(1-x-x^2)}.\n$$",
+          "title": "Elizalde–Luo 表 4 猜想：避免 1231、1312、2231 和 3221 的非嵌套置换",
+          "value": "这一精确计数把该模式避免类与 A099159 联系起来。有理生成函数给出常系数递推，由初值 1、1、4 确定所有大小的计数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sergi Elizalde",
+          "Amya Luo"
+        ],
+        "locator": "Section 4 (Further research), Table 4, fifth data row, {1231, 1312, 2231, 3221}, A099159.",
+        "path": "README.md",
+        "prior_credit": "Elizalde and Luo posed the conjecture in the 2024 preprint. The TrureTuring team subsequently proved the all-sizes identity in upstream PR #11395, submitted by Wenlin Zhang (AlyciaBHZ) and merged on 30 September 2026. The PR credits its proof and Lean implementation to its Codex CLI proof seat.",
+        "revision": "5bd94792ace07661d4e16f1f702a494171bbb2ca",
+        "sha256": "da7184b371f70c5d0e3f52506f60b0f23ca27e9f1b76c8852e6c74e4fd9d2c97"
+      },
+      "state": "preparing",
+      "target_digest": "0a2b9bd183c1c189f92eb55c477f1394817925093d0dc75aa42eb1003e3d9a2b"
+    }
+  }
 }
