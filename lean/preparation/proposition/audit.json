@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 0 the doubled list is empty and its only permutation is the empty word.",
+      "clause": "doubled-multiset",
+      "conclusion": "This clause identifies the domain of words used by the coefficient at every n.",
+      "definitions": "The range starts at 1 and has length n. It is expanded to two copies of each label before List.Perm.",
+      "dependencies": "Mathlib List.range' and List.Perm encode the finite doubled word domain.",
+      "hypotheses": "Multiset equality enforces the length and multiplicities and excludes all labels outside 1 through n.",
+      "nonvacuity": "For every n the doubled increasing word meets the multiset condition.",
+      "quantifiers": "For each natural size n, the candidate word is an element of List ℕ.",
+      "scope_and_credit": "The doubled multiset is the domain in Elizalde and Luo, Section 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A word shorter than the pattern admits no such sublist. No adjacency of selected positions is imposed.",
+      "clause": "pattern-occurrence",
+      "conclusion": "The increasing image and selected positions recover exactly the classical pattern occurrence in Section 1.",
+      "definitions": "The map preserves equality at equal ranks and increases strictly between consecutive ranks.",
+      "dependencies": "List.Sublist is the order-preserving subsequence relation. The occurrence check needs no additional assumptions.",
+      "hypotheses": "Every one of the six patterns uses each rank from 1 through its maximum. Each witness sublist therefore contains all mapped rank values.",
+      "nonvacuity": "For example, the word 1221 contains the normalized pattern 1221 via the identity rank assignment.",
+      "quantifiers": "Occurrence existentially chooses a value for each consecutive rank and a sublist of the word.",
+      "scope_and_credit": "The occurrence definition matches Elizalde and Luo, Section 1, for every pattern used in this target.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word and the one-letter doubled word both avoid every listed length-four pattern.",
+      "clause": "avoidance-class",
+      "conclusion": "Set membership characterizes exactly the nonnesting avoiders of the fifth data row of Table 4.",
+      "definitions": "The two separate exclusions are 1221 and 2112. The list encodes 1231, 1312, 2231 and 3221.",
+      "dependencies": "The class is finite since it is a subset of the finite permutations of one fixed doubled list.",
+      "hypotheses": "Membership combines the doubled word condition with all six exclusions.",
+      "nonvacuity": "The doubled increasing word 11⋯nn avoids all six patterns because all six have a descent.",
+      "quantifiers": "Avoidance of the listed patterns holds for all list members at each size n.",
+      "scope_and_credit": "Section 1 supplies the nonnesting condition and the fifth data row supplies the four further exclusions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word gives c₀ = 1. Direct enumeration at n = 0 through 5 gives 1, 1, 4, 11, 33, 98.",
+      "clause": "generating-function",
+      "conclusion": "The numerator and the two denominator factors are exactly those in the fifth data row of Table 4.",
+      "definitions": "PowerSeries.mk uses the finite set cardinality cast to ℤ. X denotes the series indeterminate.",
+      "dependencies": "PowerSeries and Set.ncard encode the formal identity and the finite integer counts. The submission proves the exact proposition with the pinned TrureTuring theorem.",
+      "hypotheses": "The denominator has constant term 1, which is a unit in ℤ. Clearing it preserves the full identity.",
+      "nonvacuity": "A singleton empty-word class yields the required nonzero constant term of the counting series.",
+      "quantifiers": "The identity equates formal power series with coefficients indexed by all natural n.",
+      "scope_and_credit": "Elizalde and Luo conjectured the identity in 2024. TrureTuring PR #11395 supplied a later proof for every size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list is a permutation of the empty doubled list and contains no length-four pattern.",
+      "clause": "degree-zero",
+      "conclusion": "The coefficient of degree zero is exactly one, matching the constant of the Table 4 rational series.",
+      "definitions": "At size zero the only word is the empty list and its finite singleton class has cardinal one.",
+      "dependencies": "List.Perm, List.Sublist, Set.ncard and PowerSeries.mk are sufficient to read this coefficient.",
+      "hypotheses": "The doubled multiset condition remains in force at size zero and every forbidden pattern has length four.",
+      "nonvacuity": "The empty list supplies an actual witness in the size-zero class.",
+      "quantifiers": "The single boundary coefficient at index zero is included by the natural-number index type.",
+      "scope_and_credit": "This boundary is implicit in the constant term of the authors’ ordinary generating function.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a60aad41408e44b5857136df04514a25853b18f8e58fad826ddaf29ebb096ad1",
+  "repository": "lean4human/L4H-20261208-032418-C9E4-ElizaldeLuoNonnesting1231-1312-2231-3221",
+  "reviewer_operation": "site-review-bcSUe6nE6iAM6A_JYzxQ-QK4B-fbKEji7ERRggJ3WEw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 1 fixes the doubled multiset, strict order and equality for occurrences, and both nonnesting exclusions. The final data row of Table 4 adds precisely the four listed patterns and specifies the complete OGF. These conditions and the degree-zero coefficient are all preserved in the exact Lean target. The target uses a unit denominator, so the formal identity determines every coefficient. The 2024 preprint contains the same conjecture and the original paper records a check through n = 8. The later TrureTuring proof addresses all sizes.",
+  "source_digest": "da7184b371f70c5d0e3f52506f60b0f23ca27e9f1b76c8852e6c74e4fd9d2c97",
+  "target_id": "proposition"
+}
